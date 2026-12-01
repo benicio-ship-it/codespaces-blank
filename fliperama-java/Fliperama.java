@@ -20,7 +20,7 @@ class Jogador {
 
 public class Fliperama {
     static final String DONO = "Benício Cordeiro";
-    static final String ARQUIVO = "jogadores.csv"    
+    static final String ARQUIVO = "jogadores.csv";
     static Scanner teclado = new Scanner(System.in);
     static Random sorteio = new Random();
 
@@ -65,7 +65,7 @@ public class Fliperama {
         int i, qtd = jogadores.size();
 
         for (i = 0; i < qtd; i++) {
-            if (jogadores.get(i).apelido == procurado) {
+            if (jogadores.get(i).apelido.equals(procurado)) {
                 return i;
             }
         }
@@ -103,13 +103,15 @@ public class Fliperama {
         }
         leitor.close();
     }
-    static void cadastrar(ArrayList<Jogador> jogadores) {
+
+    static void cadastrar(ArrayList<Jogador> jogadores) throws IOException {
         Jogador novo = new Jogador();   // uma ficha em branco
 
         titulo("NOVO JOGADOR");
         novo.apelido = lerTexto("Apelido");
         novo.partidas = 0;
         jogadores.add(novo);            // a ficha inteira entra na lista
+        salvar(jogadores);              // salva imediatamente no CSV
         System.out.println("Jogador " + novo.apelido + " cadastrado.");
     }
 
@@ -127,7 +129,7 @@ public class Fliperama {
         }
     }
 
-    static void jogarAdivinhe(ArrayList<Jogador> jogadores) {
+    static void jogarAdivinhe(ArrayList<Jogador> jogadores) throws IOException {
         Jogador jogador;
         String quem;
         int pos, segredo, palpite, tentativas;
@@ -158,6 +160,7 @@ public class Fliperama {
 
         jogador = jogadores.get(pos);
         jogador.partidas = jogador.partidas + 1;  // a partida so conta quando acerta
+        salvar(jogadores);                        // atualiza o CSV imediatamente
     }
 
     static String sortearJogada() {
@@ -186,7 +189,7 @@ public class Fliperama {
         return jogada;
     }
 
-    static void jogarPedraPapel(ArrayList<Jogador> jogadores) {
+    static void jogarPedraPapel(ArrayList<Jogador> jogadores) throws IOException {
         Jogador jogador;
         String quem, sua, minha;
         int pos;
@@ -212,6 +215,7 @@ public class Fliperama {
 
         jogador = jogadores.get(pos);
         jogador.partidas = jogador.partidas + 1;   // empate tambem e partida jogada
+        salvar(jogadores);                         // atualiza o CSV imediatamente
     }
 
     static void mostrarMenu() {
